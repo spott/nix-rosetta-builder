@@ -20,6 +20,7 @@ let
     linuxUser
     sshHostPrivateKeyFileName
     sshUserPublicKeyFileName
+    sshdKeysVirtiofsTag
     ;
 
   sshdKeys = "sshd-keys";
@@ -114,11 +115,8 @@ let
         # read its secrets).  This is prevented by `unitconfig.ConditionPathExists` below.
         systemd.services."${sshdKeys}" =
           let
-            # Lima labels its virtiofs folder mounts counting up:
-            # https://github.com/lima-vm/lima/blob/0e931107cadbcb6dbc7bbb25626f66cdbca1f040/pkg/vz/vm_darwin.go#L568
-            # So this suffix must match `vmYaml.mounts.location`s order:
-            sshdKeysVirtiofsTag = "mount0";
-
+            # `sshdKeysVirtiofsTag` comes from constants.nix -- see the note there on
+            # how lima 2.x derives it and how it fails if it drifts.
             sshdKeysDirPath = "/var/${sshdKeys}";
             sshAuthorizedKeysUserFilePath = "${sshDirPath}/authorized_keys.d/${linuxUser}";
             sshdService = "sshd.service";

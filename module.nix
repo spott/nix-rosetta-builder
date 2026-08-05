@@ -154,6 +154,8 @@ in
         sshHostPublicKeyFileName
         sshUserPrivateKeyFileName
         sshUserPublicKeyFileName
+        linuxSshdKeysDirName
+        workingDirPath
         ;
 
       debugInsecurely = false; # enable root access in VM and debug logging
@@ -182,12 +184,12 @@ in
 
       darwinGroup = builtins.replaceStrings [ "-" ] [ "" ] name; # keep in sync with `name`s format
       darwinUser = "_${darwinGroup}";
-      linuxSshdKeysDirName = "linux-sshd-keys";
 
       sshGlobalKnownHostsFileName = "ssh_known_hosts";
       sshHost = name; # no prefix because it's user visible (in `sudo ssh '${sshHost}'`)
       sshHostKeyAlias = "${sshHost}-key";
-      workingDirPath = "/var/lib/${name}";
+      # `linuxSshdKeysDirName` and `workingDirPath` now come from constants.nix so the
+      # virtiofs tag there is derived from the same path this mount uses.
 
       gidSh = escapeShellArg (toString darwinGid);
       groupSh = escapeShellArg darwinGroup;

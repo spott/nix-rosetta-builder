@@ -294,14 +294,18 @@ in
             pkgs.findutils
             pkgs.gnugrep
             (pkgs.lima.overrideAttrs (old: {
+              # Rebased onto lima v2.2.0 (was v1.0.2). The v1.x line is EOL and its
+              # Dec-2024 dependency tree carried 39 govulncheck-reachable advisories
+              # (x/crypto, x/net, grpc, x/text); this drops that to Go-stdlib-only.
+              # Requires pkgs.lima to be 2.x so the recipe matches the source.
               src = pkgs.fetchFromGitHub {
-                owner = "cpick";
+                owner = "spott";
                 repo = "lima";
-                rev = "afbfdfb8dd5fa370547b7fc64a16ce2a354b1ff0";
-                hash = "sha256-tCildZJp6ls+WxRAbkoeLRb4WdroBYn/gvE5Vb8Hm5A=";
+                rev = "a8335887809abb6875046f777c883dee23621fed";
+                hash = "sha256-ILZYl4pJHJJpSmIimt380MYqmTXD/LhNp7J7wZwJd9M=";
               };
 
-              vendorHash = "sha256-I84971WovhJL/VO/Ycu12qa9lDL3F9USxlt9rXcsnTU=";
+              vendorHash = "sha256-3MuO/0vl0xILnIxeEmhjXdZ7YmrGC2Y6fVFel5kaBkU=";
             }))
             pkgs.openssh
 
